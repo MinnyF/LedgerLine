@@ -21,6 +21,9 @@ print(".env found:", (Path(__file__).parent / ".env").exists(), "| GROQ_API_KEY 
 
 
 print("GROQ-like env names:", [k for k in os.environ if "GRO" in k.upper()], "| service:", os.getenv("RAILWAY_SERVICE_NAME"))
+print("SERVICE:", os.getenv("RAILWAY_SERVICE_NAME"), "| ENV:", os.getenv("RAILWAY_ENVIRONMENT_NAME"))
+print("VARS:", sorted(k for k in os.environ if k in ("STORE","PORT","LLM_MODEL","OCR_MODEL","GROQ_API_KEY") or k.startswith("RAILWAY_")))
+
 
 
 LLM_P = dict(model=os.getenv("LLM_MODEL", "openai/gpt-oss-120b"), temperature=float(os.getenv("LLM_TEMPERATURE", "0.2")),
