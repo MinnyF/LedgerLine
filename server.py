@@ -18,6 +18,11 @@ from fastapi.staticfiles import StaticFiles
 
 load_dotenv(Path(__file__).parent / ".env")  # always reads the .env next to server.py
 print(".env found:", (Path(__file__).parent / ".env").exists(), "| GROQ_API_KEY loaded:", bool(os.getenv("GROQ_API_KEY")))
+
+
+print("GROQ-like env names:", [k for k in os.environ if "GRO" in k.upper()], "| service:", os.getenv("RAILWAY_SERVICE_NAME"))
+
+
 LLM_P = dict(model=os.getenv("LLM_MODEL", "openai/gpt-oss-120b"), temperature=float(os.getenv("LLM_TEMPERATURE", "0.2")),
            max_completion_tokens=int(os.getenv("LLM_MAX_TOKENS", "4096")), top_p=1, reasoning_effort=os.getenv("LLM_REASONING_EFFORT", "medium"))
 OCR_P = dict(model=os.getenv("OCR_MODEL", "qwen/qwen3.8-27b"), temperature=float(os.getenv("OCR_TEMPERATURE", "0.6")),
